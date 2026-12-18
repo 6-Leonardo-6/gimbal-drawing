@@ -20,6 +20,16 @@
 | `stm32/a4_draw.c`、`stm32/a4_draw.h` | 图形轨迹及电机控制模块 |
 | `stm32/A4Plotter/` | STM32CubeMX 配置和 Keil 工程 |
 | `2025电赛42步进电机云台/` | 云台 SolidWorks 零件和 STL 模型 |
+| `PCB/` | 嘉立创 EDA 专业版 PCB 工程 |
+
+## PCB 工程
+
+仓库包含两份嘉立创 EDA 专业版工程文件：
+
+- [电赛第二月题目](<PCB/ProPrj_电赛第二月题目_2026-11-12.epro2>)
+- [步进电机电源设计](<PCB/ProPrj_电赛第二月度题目步进电机电源设计_2026-11-12.epro2>)
+
+在嘉立创 EDA 专业版中选择“文件 → 导入 → 嘉立创EDA（专业版）”，选择对应的 `.epro2` 文件导入。详见[嘉立创 EDA 专业版导入说明](https://prodocs.lceda.cn/cn/import-export/import-lceda-pro/)。
 
 ## 云台 CAD 模型
 
