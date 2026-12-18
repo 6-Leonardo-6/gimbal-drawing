@@ -1,0 +1,8 @@
+distance_history = []
+HISTORY_SIZE = 5
+
+# 在计算距离后：
+distance_history.append(distance_mm)
+if len(distance_history) > HISTORY_SIZE:
+    distance_history.pop(0)
+smoothed_distance = np.mean(distance_history)

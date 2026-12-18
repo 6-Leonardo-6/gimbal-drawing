@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+camera_a4.npz
+a4_focal.json
+calib/
+
+# Keil build products, retaining the example firmware.
+stm32/A4Plotter/MDK-ARM/A4Plotter/*
+!stm32/A4Plotter/MDK-ARM/A4Plotter/A4Plotter.hex
+stm32/A4Plotter/MDK-ARM/*.lst
+stm32/A4Plotter/MDK-ARM/*.uvoptx

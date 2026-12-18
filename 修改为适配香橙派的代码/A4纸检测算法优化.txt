@@ -1,0 +1,28 @@
+# 在while循环中添加：
+edges = cv2.Canny(blurred, 50, 150)
+contours, _ = cv2.findContours(edges, cv2.RETR_LIST, cv2.CHAIN_APPROX_SIMPLE)
+
+for cnt in contours:
+    area = cv2.contourArea(cnt)
+    if area < 10000:  # 过滤小区域
+        continue
+        
+    rect = cv2.minAreaRect(cnt)
+    box = cv2.boxPoints(rect)
+    box = np.int0(box)
+    
+    # 计算宽高比
+    width, height = rect[1]
+    aspect_ratio = max(width,height)/min(width,height)
+    if 0.7 < aspect_ratio < 1.4:  # 近似正方形则跳过
+        continue
+        
+    cv2.drawContours(frame, [box], 0, (0,255,0), 2)
+    
+    # 使用较长边作为参考
+    paper_width_px = max(width, height)
+    distance_mm = (A4_WIDTH * FOCAL_LENGTH) / paper_width_px
+    
+    cv2.putText(frame, f"{distance_mm/10:.1f} cm", 
+               (box[0][0], box[0][1]-10),
+               cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0,255,0), 2)
